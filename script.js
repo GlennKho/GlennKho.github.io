@@ -26,6 +26,16 @@
     if (event.target.closest('a')) switcher.open = false;
   });
 
+  if ('IntersectionObserver' in window) {
+    const folder = document.querySelector('.folder-art');
+    const observer = new window.IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.5) return;
+      folder.classList.add('folder-in-view');
+      observer.disconnect();
+    }, { threshold: 0.5 });
+    observer.observe(folder);
+  }
+
   const canvas = document.getElementById('pixels');
   const context = canvas.getContext('2d');
   if (!context) return;

@@ -216,6 +216,48 @@ h3 { font-family: var(--display); font-size: 25px; font-weight: 500; letter-spac
   .site-footer { padding-block: 35px 25px; gap: 10px; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hello-line { transform-origin: left; animation: draw-line .45s ease-out both; }
+
+  .pixel-board::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(transparent 46%, #cff6e22e 49.5%, #cff6e287 50%, transparent 50.5%);
+    animation: pixel-scan .95s ease-in-out .18s;
+  }
+
+  .site-switcher[open] .site-links { animation: menu-in .2s ease-out; }
+  .folder-in-view .folder-paper { animation: folder-lift .85s ease both; }
+
+  :is(.button, .text-link, .header-github, .hero-foot a, .site-footer > a:last-child) svg {
+    transition: transform .18s ease-out;
+  }
+
+  :is(.button-ink, .text-link, .header-github):is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+  :is(.button-primary, .hero-foot a):is(:hover, :focus-visible) svg { transform: translateY(4px); }
+  .site-footer > a:last-child:is(:hover, :focus-visible) svg { transform: translateY(-4px); }
+
+  @keyframes draw-line { from { transform: scaleX(0); } }
+
+  @keyframes pixel-scan {
+    from { opacity: 1; transform: translateY(-55%); }
+    to { opacity: 1; transform: translateY(55%); }
+  }
+
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+
+  @keyframes folder-lift {
+    42% { transform: translateY(-23px) rotate(13deg); }
+    72% { transform: translateY(-9px) rotate(6deg); }
+    to { transform: translateY(-12px) rotate(7deg); }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
