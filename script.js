@@ -155,7 +155,7 @@
     paint();
   }
 
-  function resize(assemble = false) {
+  function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -173,20 +173,18 @@
         const homeY = height / 2 + (row - 10.5) * spacing;
         const angle = Math.random() * Math.PI * 2;
         const speed = 20 + Math.random() * 35;
-        const offset = assemble && active ? spacing * 3.6 : 0;
         points.push({
           homeX,
           homeY,
-          x: homeX + Math.cos(angle) * offset,
-          y: homeY + Math.sin(angle) * offset,
+          x: homeX,
+          y: homeY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           radius: spacing * (active ? 0.34 : 0.065),
-          color: active ? (glyphCol === 6 ? '#ff987f' : '#e8d9ff') : '#695784',
+          color: active ? (glyphCol === 6 ? '#b8c5fa' : '#cff6e2') : '#8296fa',
         });
       }
     }
-    if (assemble) paint();
     if (scattered) {
       paint();
       if (!motion.matches) start();
@@ -212,8 +210,12 @@
   canvas.addEventListener('pointermove', (event) => {
     if (scattered || returning || motion.matches || event.pointerType === 'touch') return;
     const rect = canvas.getBoundingClientRect();
-    pointer.x = (event.clientX - rect.left) * width / rect.width;
-    pointer.y = (event.clientY - rect.top) * height / rect.height;
+    // The board is rotated; map the pointer back to the canvas axes.
+    const radians = -(window.innerWidth <= 720 ? 1.5 : 2) * Math.PI / 180;
+    const dx = event.clientX - (rect.left + rect.width / 2);
+    const dy = event.clientY - (rect.top + rect.height / 2);
+    pointer.x = width / 2 + dx * Math.cos(radians) - dy * Math.sin(radians);
+    pointer.y = height / 2 + dx * Math.sin(radians) + dy * Math.cos(radians);
     start();
   });
   canvas.addEventListener('pointerleave', () => {
@@ -230,9 +232,9 @@
       if (!motion.matches) start();
     } else reset();
   });
-  window.addEventListener('resize', () => resize());
-  resize(!motion.matches);
+  window.addEventListener('resize', resize);
+  resize();
   board.classList.add('canvas-ready');
   document.getElementById('play-controls').hidden = false;
-  document.getElementById('play-hint').textContent = 'Tap to scatter. Tap again to speed up.';
+  document.getElementById('play-hint').textContent = 'Tap to scatter. Keep tapping to speed up.';
 })();
