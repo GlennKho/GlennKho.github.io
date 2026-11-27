@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Glenn's software engineering portfolio. Explore the work, play with the pixels, and find Glenn on GitHub.">
-    <meta name="theme-color" content="#edf2f8">
+    <meta name="theme-color" content="#f8f3ea">
     <meta property="og:title" content="Glenn Kho — Software engineering">
     <meta property="og:description" content="A little logic. A little curiosity. Glenn's corner of the internet.">
     <meta property="og:type" content="website">
-    <title>GlennKho</title>
+    <title>Glenn Kho — Software engineering</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
@@ -18,29 +18,29 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="header-inner wrap">
-      <details class="site-switcher" id="site-switcher">
-        <summary class="wordmark" aria-label="Site links" title="Site links">g<span>.</span></summary>
-        <div class="site-links">
-          <a href="#home">Portfolio<small>glennkho.com</small></a>
-          <a href="https://finance.glennkho.com">Finance tracker<small>finance.glennkho.com</small></a>
-          <label class="theme-toggle" for="dark-mode">Dark mode<input id="dark-mode" type="checkbox" role="switch"></label>
-        </div>
-      </details>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#connect">Connect</a>
-      </nav>
-      <a class="header-github" href="https://github.com/GlennKho">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <details class="site-switcher" id="site-switcher">
+          <summary class="site-brand" aria-label="Glenn Kho, site links" title="Site links"><span class="wordmark" aria-hidden="true">g<span>.</span></span><span class="brand-name">Glenn Kho</span></summary>
+          <div class="site-links">
+            <a href="#home">Portfolio<small>glennkho.com</small></a>
+            <a href="https://finance.glennkho.com">Finance tracker<small>finance.glennkho.com</small></a>
+            <label class="theme-toggle" for="dark-mode">Dark mode<input id="dark-mode" type="checkbox" role="switch"></label>
+          </div>
+        </details>
+        <nav aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#connect">Connect</a>
+        </nav>
+        <a class="header-github" href="https://github.com/GlennKho">GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </div>
     </header>
 
     <main id="main">
       <section class="hero wrap" id="home" aria-labelledby="intro-title">
         <div class="hero-copy">
-          <p class="hello"><span class="hello-line" aria-hidden="true"></span> Welcome to my page, I'm Glenn.</p>
-          <h1 id="intro-title">A little logic.<br>A lot of<br>ideas.</h1>
-          <p class="hero-description">Software engineering, with room for curiosity.<br class="desktop-break"> Welcome to my corner of the internet.</p>
+          <p class="hello"><span class="hello-line" aria-hidden="true"></span> Hi, I'm Glenn.</p>
+          <h1 id="intro-title"><span><span>A little logic.</span></span> <span><span>A lot of ideas.</span></span></h1>
+          <p class="hero-description">Software engineering, with room for curiosity. Welcome to my corner of the internet.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">Explore my work <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
             <a class="text-link" href="#connect">Let's connect</a>
@@ -49,7 +49,7 @@
         </div>
 
         <div class="playground">
-          <div class="playground-top"><span></span><a class="small-symbol" href="https://finance.glennkho.com" aria-label="Open finance tracker" title="Open finance tracker">✳</a></div>
+          <div class="playground-top"><p>Pixel playground</p><a href="https://finance.glennkho.com">Finance tracker <span aria-hidden="true">↗</span></a></div>
           <div class="pixel-board" id="pixel-board">
             <span class="board-corner corner-top" aria-hidden="true"></span>
             <span class="board-corner corner-bottom" aria-hidden="true"></span>
@@ -64,7 +64,7 @@
             </div>
           </div>
         </div>
-        <div class="hero-foot"><span>Software engineering</span><a href="#about">A bit more about me <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
+        <div class="hero-foot"><a href="#about">A bit more about me <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
       </section>
 
       <section class="about-section" id="about" aria-labelledby="about-title">
@@ -82,14 +82,15 @@
         <div class="section-heading" data-scroll-reveal><h2 id="work-title">A place for the work.</h2><span>Projects &amp; experiments</span></div>
         <!-- shortcut: project details are pending, replace this empty state when Glenn supplies the work. -->
         <div class="work-placeholder">
-          <div class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-paper"></span><span class="folder-front"><span>g.</span></span></div>
+          <div class="work-visual" aria-hidden="true">
+            <div class="folder-art"><span class="folder-back"></span><span class="folder-paper"></span><span class="folder-front"><span>g.</span></span></div>
+          </div>
           <div class="work-placeholder-copy">
             <p class="work-status">Collection in progress</p>
             <h3>The projects are on their way.</h3>
             <p>I'm putting this part of the portfolio together.<br>In the meantime, you can explore my repositories.</p>
             <a class="text-link" href="https://github.com/GlennKho?tab=repositories">Browse my GitHub <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
-          <span class="work-doodle" aria-hidden="true">{ }</span>
         </div>
       </section>
 
