@@ -230,7 +230,26 @@ h3 { font-family: var(--display); font-size: 25px; font-weight: 500; letter-spac
   }
 
   .site-switcher[open] .site-links { animation: menu-in .2s ease-out; }
-  .folder-in-view .folder-paper { animation: folder-lift .85s ease both; }
+  .folder-art.in-view .folder-paper { animation: folder-lift .85s ease both; }
+
+  [data-scroll-reveal].in-view > * { animation: section-in .55s cubic-bezier(.2, .7, .25, 1) backwards; }
+  [data-scroll-reveal].in-view > :nth-child(2) { animation-delay: .08s; }
+
+  @supports (animation-timeline: scroll(root block)) {
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--blue);
+      pointer-events: none;
+      transform-origin: left;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes scroll-progress { from { transform: scaleX(0); } }
+  }
 
   :is(.button, .text-link, .header-github, .hero-foot a, .site-footer > a:last-child) svg {
     transition: transform .18s ease-out;
@@ -249,6 +268,10 @@ h3 { font-family: var(--display); font-size: 25px; font-weight: 500; letter-spac
 
   @keyframes menu-in {
     from { opacity: 0; transform: translateY(-6px); }
+  }
+
+  @keyframes section-in {
+    from { transform: translateY(14px); }
   }
 
   @keyframes folder-lift {

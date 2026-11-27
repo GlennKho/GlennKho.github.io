@@ -27,13 +27,14 @@
   });
 
   if ('IntersectionObserver' in window) {
-    const folder = document.querySelector('.folder-art');
-    const observer = new window.IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.5) return;
-      folder.classList.add('folder-in-view');
-      observer.disconnect();
+    const observer = new window.IntersectionObserver((entries) => {
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio < 0.5) continue;
+        target.classList.add('in-view');
+        observer.unobserve(target);
+      }
     }, { threshold: 0.5 });
-    observer.observe(folder);
+    document.querySelectorAll('[data-scroll-reveal], .folder-art').forEach(target => observer.observe(target));
   }
 
   const canvas = document.getElementById('pixels');
